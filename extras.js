@@ -94,7 +94,7 @@ addEventListener("scroll",()=>{tip.hidden=true},{passive:true});
 
 /* ================= read-aloud guide ================= */
 const synth=window.speechSynthesis;
-const guide={on:false,paused:false,steps:[],i:0,chunk:0,chunks:[],token:0,rate:+store.get("ribo-guide-rate",1)||1,cur:[]};
+const guide={stack:[],on:false,paused:false,steps:[],i:0,chunk:0,chunks:[],token:0,rate:+store.get("ribo-guide-rate",1)||1,cur:[]};
 window.guide=guide;
 const RATES=[0.85,1,1.15,1.3];
 function pickVoice(){if(!synth)return null;const vs=synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang));if(!vs.length)return null;
@@ -132,9 +132,10 @@ function collect(root){let c=[...root.querySelectorAll(READ)].filter(el=>visible
   const steps=[];c.forEach(el=>{if(el.id==="bigmap"){steps.push(...bigSteps());return}if(/[A-Za-z0-9]/.test(textFor(el)))steps.push({el,text:()=>textFor(el)})});return steps}
 function bigSteps(){const box=$("#bigmap");if(!box)return[];const out=[{el:box,text:"The big picture. Five layers, from the rules at the top down to what happens with a client. I'll light up each item and say what it connects to."}];
   LAYERS.forEach(([k,label],li)=>{const layer=box.querySelectorAll(".layer")[li];out.push({el:layer,text:`Layer ${li+1}: ${label}.`,before:()=>bigSelect(null,true)});
-    Object.entries(NODES).filter(([,n])=>n[0]===k).forEach(([id,n])=>out.push({el:()=>box.querySelector(`[data-node="${id}"]`),also:()=>[$("#bigpanel")],before:()=>bigSelect(id,true),
-      text:()=>`${$("#bigpanel h3")?$("#bigpanel h3").textContent.replace(/\bPDF\b/,""):n[1]}. ${n[3]}${n[2]?" It's in the reference document you get on screen during the exam.":""} It connects to: ${linksOf(id).map(o=>NODES[o][1]).join(", ")}.`}))});
+    Object.entries(NODES).filter(([,n])=>n[0]===k).forEach(([id])=>out.push(nodeStep(id)))});
   return out}
+function nodeStep(id,lead){const box=$("#bigmap"),n=NODES[id];return {el:()=>box.querySelector(`[data-node="${id}"]`),also:()=>[$("#bigpanel")],before:()=>bigSelect(id,true),
+  text:()=>`${lead||""}${$("#bigpanel h3")?$("#bigpanel h3").textContent.replace(/\bPDF\b/,""):n[1]}. ${n[3]}${n[2]?" It's in the reference document you get on screen during the exam.":""} It connects to: ${linksOf(id).map(o=>NODES[o][1]).join(", ")}.`}}
 function clearHL(){guide.cur.forEach(x=>x.classList.remove("rd-now","rd-badge"));guide.cur=[]}
 function highlight(s){clearHL();const el=typeof s.el==="function"?s.el():s.el;if(!el)return;const extra=s.also?s.also():[];
   if(el.matches(".legend>div")){const b=el.querySelector(".bdg"),dg=el.parentElement.previousElementSibling;
@@ -146,7 +147,7 @@ function prep(){const s=guide.steps[guide.i];if(!s)return false;if(s.before)s.be
 function speak(){if(!guide.on||guide.paused)return;const t=guide.chunks[guide.chunk];const tok=++guide.token;
   const u=new SpeechSynthesisUtterance(t);u.rate=guide.rate;const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";
   const next=()=>{if(tok!==guide.token||!guide.on||guide.paused)return;guide.chunk++;
-    if(guide.chunk>=guide.chunks.length){guide.i++;if(!prep()){stopGuide();return}}speak()};
+    if(guide.chunk>=guide.chunks.length){guide.i++;if(!prep()){if(guide.stack.length){resumeMain();return}stopGuide();return}}speak()};
   u.onend=next;u.onerror=e=>{if(e.error==="interrupted"||e.error==="canceled")return;setTimeout(next,300)};
   synth.speak(u)}
 const bar=document.createElement("div");bar.className="gbar";bar.hidden=true;bar.setAttribute("role","region");bar.setAttribute("aria-label","Read-aloud controls");
@@ -158,14 +159,19 @@ const fab=document.createElement("button");fab.type="button";fab.className="gfab
 fab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Read to me</span>';
 document.body.appendChild(fab);
 if(!synth){fab.hidden=true}
-function updBar(){bar.querySelector(".gpos").textContent=`${Math.min(guide.i+1,guide.steps.length)} / ${guide.steps.length}`;
+function updBar(){bar.querySelector(".gpos").textContent=(guide.stack&&guide.stack.length?"More · ":"")+`${Math.min(guide.i+1,guide.steps.length)} / ${guide.steps.length}`;
   bar.querySelector(".grate").textContent=(guide.rate===1?"1":String(guide.rate))+"×";
   const p=bar.querySelector('[data-g="play"]');p.innerHTML=svgI(guide.paused?"play":"pause");p.setAttribute("aria-label",guide.paused?"Resume":"Pause")}
 function startGuide(steps,from){if(!synth||!steps.length)return;synth.cancel();document.querySelectorAll("audio").forEach(a=>a.pause());
-  guide.steps=steps;guide.i=Math.max(0,from||0);guide.on=true;guide.paused=false;bar.hidden=false;fab.hidden=true;document.body.classList.add("guiding");
+  guide.stack=[];guide.steps=steps;guide.i=Math.max(0,from||0);guide.on=true;guide.paused=false;bar.hidden=false;fab.hidden=true;document.body.classList.add("guiding");
   if(prep())speak()}
-function stopGuide(){guide.on=false;guide.token++;if(synth)synth.cancel();clearHL();bar.hidden=true;fab.hidden=!synth||document.body.dataset.tab==="listen";document.body.classList.remove("guiding")}
-function jump(d){if(!guide.on)return;guide.token++;synth.cancel();guide.i=Math.max(0,Math.min(guide.steps.length-1,guide.i+d));guide.paused=false;if(prep())speak()}
+/* "learn more" while reading: read the new thing, then return to the same spot */
+function detour(steps){if(!guide.on||!steps.length)return;guide.token++;synth.cancel();
+  guide.stack.push({steps:guide.steps,i:guide.i,chunk:guide.chunk});guide.steps=steps;guide.i=0;guide.paused=false;if(prep())speak()}
+function resumeMain(){const r=guide.stack.pop();guide.token++;synth.cancel();guide.steps=r.steps;guide.i=Math.min(r.i,r.steps.length-1);guide.paused=false;
+  if(!prep()){stopGuide();return}guide.chunks=["Back to where we were."].concat(guide.chunks.slice(Math.min(r.chunk,guide.chunks.length-1)));guide.chunk=0;speak()}
+function stopGuide(){guide.stack=[];guide.on=false;guide.token++;if(synth)synth.cancel();clearHL();bar.hidden=true;fab.hidden=!synth||document.body.dataset.tab==="listen";document.body.classList.remove("guiding")}
+function jump(d){if(!guide.on)return;if(d>0&&guide.i>=guide.steps.length-1&&guide.stack.length){resumeMain();return}guide.token++;synth.cancel();guide.i=Math.max(0,Math.min(guide.steps.length-1,guide.i+d));guide.paused=false;if(prep())speak()}
 bar.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g;
   if(g==="stop")stopGuide();else if(g==="prev")jump(-1);else if(g==="next")jump(1);
   else if(g==="play"){if(guide.paused){guide.paused=false;guide.chunk=0;updBar();speak()}else{guide.paused=true;guide.token++;synth.cancel();updBar()}}
@@ -177,6 +183,12 @@ fab.onclick=()=>{const v=activeView();if(!v)return;const steps=collect(v);
   startGuide(steps,from<0?0:from)};
 addEventListener("hashchange",()=>{stopGuide()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&guide.on)stopGuide()});
+// capture phase: the tapped button may be replaced by its own click handler, so note what it was first, then act once the page has updated
+document.addEventListener("click",e=>{if(!guide.on)return;const later=f=>setTimeout(()=>{if(guide.on)f()},0);
+  if(e.target.closest("#bigmap .node,#bigpanel [data-go]")){later(()=>{if(bigSel)detour([nodeStep(bigSel,"More about ")])});return}
+  const tc=e.target.closest(".tchip");if(tc){later(()=>{const d=tc.nextElementSibling;if(tc.classList.contains("on")&&d&&d.matches(".tdet"))
+    detour([{el:d,also:()=>[tc],text:()=>d.querySelector(".tt").textContent+". "+d.querySelector("p").textContent}])});return}
+  const sm=e.target.closest("details.lesson > summary");if(sm){const dt=sm.parentElement;later(()=>{if(dt.open)detour(collect(dt.querySelector(".body")))})}},true);
 // tap any paragraph while reading to jump there
 document.addEventListener("click",e=>{if(!guide.on||e.target.closest(".gbar,button,a,summary,input,select"))return;
   const k=guide.steps.findIndex(s=>{const el=typeof s.el==="function"?s.el():s.el;return el&&el.contains(e.target)});if(k>=0&&k!==guide.i){guide.i=k-1;jump(1)}});
