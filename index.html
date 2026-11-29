@@ -183,6 +183,39 @@ table.mini .y{color:var(--ok);font-weight:700} table.mini .n{color:var(--bad);fo
 #pChart .gl{stroke:var(--line)} #pChart .pass{stroke:var(--ok);stroke-dasharray:5 4} #pChart .ln{stroke:var(--accent);stroke-width:2.5;fill:none}
 #pChart .dot{fill:var(--accent)} #pChart text{fill:var(--muted);font:600 11px var(--body)} #pChart .pl{fill:var(--ok)}
 
+
+/* topic map chips */
+.gnote{font-size:13.5px!important;color:var(--muted);margin:0 0 6px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 11px;font:600 14px var(--body);cursor:pointer;text-align:left;max-width:100%}
+.tchip:hover{border-color:var(--c)} .tchip.on{background:var(--c);border-color:var(--c);color:var(--paper)}
+.tchip.on .abx{color:inherit;opacity:.85}
+.tdet{flex-basis:100%;margin:2px 0 4px;background:color-mix(in srgb,var(--c) 12%,var(--card));border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.tdet .tt{font:700 16px var(--display)} .tdet p{margin:0;font-size:15px;line-height:1.45} .tdet .rowbtns{margin:2px 0 0}
+.tdet .btn{padding:8px 14px;font-size:15px}
+#v-course .branches{margin-top:4px}
+/* abbreviations */
+abbr.ab{text-decoration:underline dotted color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px;cursor:help}
+.abx{font-weight:400;font-size:.88em;color:var(--muted)}
+button .abx,.node .abx{font-size:.85em}
+.btn .abx,.node.sel .abx,.chip[aria-pressed="true"] .abx{color:inherit;opacity:.8}
+#quiz .qcard:not(.done) :is(.qtext,.opts) .abx,#mockUI :is(.qtext,.opts) .abx{display:none}
+.abtip{position:absolute;z-index:60;max-width:min(320px,calc(100vw - 16px));background:var(--ink);color:var(--paper);font-size:14px;line-height:1.35;padding:7px 10px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+/* read-aloud guide */
+.gfab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--accent);color:var(--paper);font:700 15px var(--body);padding:11px 16px 11px 13px;box-shadow:0 6px 20px rgba(0,0,0,.28);cursor:pointer}
+.gfab svg{width:22px;height:22px;fill:currentColor}
+.gbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--paper);border-radius:999px;padding:6px 8px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100vw - 20px)}
+.gbar button{border:0;background:transparent;color:inherit;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font:700 14px var(--body)}
+.gbar button svg{width:22px;height:22px;fill:currentColor} .gbar .gmain{background:var(--accent);color:var(--paper)}
+.gbar .grate{width:auto;padding:0 8px;border-radius:999px} .gpos{font:600 12.5px var(--mono);opacity:.75;padding:0 4px;white-space:nowrap}
+body.guiding{padding-bottom:84px}
+.view:not([hidden]){padding-bottom:64px}
+.rd-now{outline:3px solid var(--accent)!important;outline-offset:3px;border-radius:6px;background-color:var(--accent-soft);scroll-margin-top:calc(var(--navh,120px) + 12px)}
+tr.rd-now td{background:var(--accent-soft)} .rd-near{outline:2px dashed var(--accent);outline-offset:2px}
+g.rd-badge circle{stroke:var(--accent);stroke-width:5} 
+.glisten{display:inline-flex;align-items:center;gap:8px;align-self:flex-start} .glisten svg{width:18px;height:18px;fill:currentColor}
+#bigmap + .glisten,.glisten + #bigmap{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.gfab{box-shadow:none}}
 /* study plan visuals */
 .ready{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .ring{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
@@ -230,6 +263,31 @@ table.mini .y{color:var(--ok);font-weight:700} table.mini .n{color:var(--bad);fo
 .qfig .legend div{font-size:14px}
 .qfig .acts{display:flex;flex-wrap:wrap;gap:12px}
 .mockfig summary{cursor:pointer;font-weight:700;color:var(--accent)}
+
+/* UX pass: compact sticky header, today box, search */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--paper);margin:14px 0 0;padding-top:4px}
+@media (max-width:720px){
+  nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  nav.tabs a{padding:9px 2px;text-align:center;font-size:14px}
+  .wrap > .eyebrow{display:none}
+  h1{font-size:24px}
+}
+.searchbar{position:relative;margin:10px 0 18px}
+.searchbar input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.qres{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:9;background:var(--card);border:1px solid var(--line);border-radius:12px;max-height:60vh;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px}
+.qres button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;color:var(--ink);font:inherit;cursor:pointer}
+.qres button:hover,.qres button:focus-visible{background:var(--accent-soft)}
+.qres small{display:block;color:var(--muted);font-size:12.5px} .qres .kind{font:600 11px var(--mono);text-transform:uppercase;color:var(--accent);letter-spacing:.05em}
+.qres .ans{display:block;margin-top:2px;font-size:14px}
+.today{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.today h2{margin:0;font-size:20px}
+.today .next{font-size:16px} .today .next b{display:block;font:800 18px var(--display);margin-bottom:2px}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.goal{font-size:12.5px;color:var(--muted)} .goal b{display:block;font:700 15px var(--display);color:var(--ink)}
+.goal .gb{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px} .goal .gb i{display:block;height:100%;background:var(--ok)}
+.practicebar{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.practicebar select{width:100%}
 /* study plan */
 .wbar5{display:flex;height:34px;border-radius:8px;overflow:hidden;font:700 12.5px var(--body)}
 .wbar5 span{display:flex;align-items:center;justify-content:center;color:var(--card);min-width:0;overflow:hidden;white-space:nowrap}
@@ -325,7 +383,7 @@ td:first-child{font-family:var(--mono);font-size:14px;white-space:nowrap}
 .res a{font-weight:600}
 .res li{margin:6px 0}
 /* mock exam */
-.mockhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.mockhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--navh,0px));z-index:5}
 .timer{font:700 22px var(--display);font-variant-numeric:tabular-nums}
 .timer.low{color:var(--bad)}
 .opt.sel{background:var(--accent-soft);border-color:var(--accent)}
@@ -357,18 +415,21 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
   </div>
 
   <nav class="tabs" aria-label="Sections">
-    <a href="#plan">Study plan</a>
+    <a href="#plan">Today</a>
     <a href="#course">Course</a>
     <a href="#map">Map</a>
     <a href="#cards">Cards</a>
     <a href="#practice">Practice</a>
     <a href="#listen">Listen</a>
-    <a href="#progress">My progress</a>
-    <a href="#sources">Free sources</a>
+    <a href="#progress">Progress</a>
+    <a href="#sources">Sources</a>
   </nav>
+  <div class="searchbar"><label for="q" class="sr">Search</label><input id="q" type="search" placeholder="Search: 44R, DCPD, subrogation…" autocomplete="off"><div id="qres" class="qres" hidden></div></div>
 
   <!-- PLAN -->
   <section class="view" id="v-plan">
+    <div class="today" id="today"></div>
+    <div id="introSlot"></div>
     <div class="note"><b>About "the real questions":</b> RIBO keeps live exam questions confidential, and its exam rules forbid copying or sharing them. Sites selling "actual questions" or "dumps" are selling leaked or made-up material, and using it can get your result cancelled. The only real questions you can legally use are the retired ones in RIBO's official sample PDF (linked under Free sources). Every practice question on this page is original and mapped to RIBO's published blueprint.</div>
 
     <div class="countdown">
@@ -445,6 +506,10 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
     <p>Eight short lessons. Each one is the minimum you need before reading the source documents. Read the lesson, then the source, then do the matching practice set.</p>
     <div class="rowbtns"><button class="btn ghost" type="button" id="toBig">See the big picture: how everything connects</button></div>
 
+    <details class="lesson" id="topicsLesson"><summary><h3>Topic map: everything on the exam</h3><span class="w">Tap any item</span></summary><div class="body">
+<p class="cap"><b>Every item is a button.</b> Tap it for the plain-English meaning, a link to its lesson, and a quick test on just that item.</p>
+<div class="branches" id="topicsCourse"></div>
+</div></details>
     <details class="lesson"><summary><h3>Abbreviations and names</h3><span class="w">Glossary</span></summary><div class="body">
       <div class="tbl"><table>
         <thead><tr><th>Short form</th><th>What it stands for and means</th></tr></thead>
@@ -1004,7 +1069,7 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
 
   <!-- PRACTICE -->
   <section class="view" id="v-practice" hidden>
-    <p>Original questions written to RIBO's 2025 blueprint. Practise by topic with instant explanations, or take a timed mock exam. Your progress stays in this browser.</p>
+    <p class="cap">Short rounds with instant explanations and a picture, or a full timed mock exam.</p>
     <div class="controls" role="group" aria-label="Mode">
       <button class="chip" type="button" id="m-practice" aria-pressed="true">Practice by topic</button>
       <button class="chip" type="button" id="m-mock" aria-pressed="false">Mock exam · 115 questions · 3 hours</button>
@@ -1012,7 +1077,7 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
     <div id="practiceUI" style="display:flex;flex-direction:column;gap:18px">
       <div class="controls" id="filters" role="group" aria-label="Topic"></div>
       <div class="controls">
-        <button class="btn ghost" id="restart" type="button">Shuffle and restart</button>
+        <button class="btn ghost" id="restart" type="button">New round</button>
         <button class="chip" type="button" id="reveal" aria-pressed="false">Show answers right away</button>
         <span class="eyebrow" id="counter"></span>
       </div>
@@ -1035,36 +1100,8 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
 
     <h2>The exam by topic</h2>
     <div class="maproot"><b>RIBO Level 1 exam</b><span>100 scored questions · 75% to pass</span></div>
-    <div class="branches">
-      <div class="branch d-gen"><div class="bh"><b>General</b><span class="w">25%</span></div><div class="wbar"><i style="width:25%"></i></div>
-        <div class="grp"><h4>Principles</h4><p>Indemnity · Insurable interest · Utmost good faith · Subrogation · Contribution · Proximate cause · Peril vs hazard (physical, moral)</p></div>
-        <div class="grp"><h4>The market</h4><p>Broker vs agent vs direct writer · Stock vs mutual · Lloyd's · MGA · Reinsurance · Facility Association · Loss ratio</p></div>
-        <div class="grp"><h4>Regulators</h4><p>RIBO (brokers) · FSRA (insurers, auto rates) · CCIR (fair treatment) · CISRO (intermediary code)</p></div>
-        <div class="grp"><h4>Broker rules</h4><p>Level 1 = supervised · Trust account for premiums · Disclose conflicts · No tied selling · No negative option billing · PIPEDA · CASL · E&amp;O · CE every year</p></div>
-      </div>
-      <div class="branch d-auto"><div class="bh"><b>Auto</b><span class="w">25%</span></div><div class="wbar"><i style="width:25%"></i></div>
-        <div class="grp"><h4>OAP 1 sections</h4><p>3 Liability · 4 Accident benefits · 5 Uninsured auto · 6 DCPD · 7 Your car (collision, comprehensive, all perils, specified perils)</p></div>
-        <div class="grp"><h4>Endorsements (OPCF)</h4><p>Who: 28, 28A · Value: 19, 19A, 40, 43 · Use: 5, 16/17, 20, 27, 27B · Protection: 23A, 39, 44R, 47R, 49</p></div>
-        <div class="grp"><h4>Rules and math</h4><p>Fault Determination Rules · DCPD = damage × % not at fault · Statutory conditions (5 / 15 days notice, 90-day proof of loss)</p></div>
-        <div class="grp"><h4>Laws and 2026 changes</h4><p>$200,000 minimum · Only medical, rehab, attendant care mandatory ($65K / $1M) · CAIA · MVACF · Take All Comers</p></div>
-      </div>
-      <div class="branch d-hab"><div class="bh"><b>Habitational</b><span class="w">25%</span></div><div class="wbar"><i style="width:25%"></i></div>
-        <div class="grp"><h4>Forms</h4><p>Basic (named perils) · Broad (all risks building, named contents) · Comprehensive (all risks both)</p></div>
-        <div class="grp"><h4>Policy types</h4><p>Homeowners · Tenant (no building) · Condo unit owner (betterments, loss assessment) · Seasonal / secondary</p></div>
-        <div class="grp"><h4>Coverages A to H</h4><p>A Dwelling · B Detached structures · C Contents · D Living expense · E Liability · F Medical · G Property damage · H Residence employees</p></div>
-        <div class="grp"><h4>Watch-outs</h4><p>Water trio: sewer, overland, ground · Special limits → schedule · RC vs ACV · Co-insurance · Vacancy 30 days · Material changes</p></div>
-      </div>
-      <div class="branch d-com"><div class="bh"><b>Commercial</b><span class="w">20%</span></div><div class="wbar"><i style="width:20%"></i></div>
-        <div class="grp"><h4>Property side</h4><p>Building · Equipment · Stock · Co-insurance · Blanket · Business interruption · Extra expense · Equipment breakdown · Crime</p></div>
-        <div class="grp"><h4>Liability side</h4><p>CGL: A Injury &amp; damage · B Personal &amp; advertising · C Medical · D Tenants' legal liability · Products-completed operations · Umbrella</p></div>
-        <div class="grp"><h4>Professional and cyber</h4><p>Occurrence vs claims-made · Retro date · Tail · E&amp;O · D&amp;O · Employment practices · Cyber (first- and third-party)</p></div>
-        <div class="grp"><h4>Auto and specialty</h4><p>OAP 1 / fleet · OAP 4 garage · SPF 6 non-owned · OPCF 27B · CVOR · Builders' risk · Floaters · Cargo · Bonds · Trade credit</p></div>
-      </div>
-      <div class="branch d-trv"><div class="bh"><b>Travel</b><span class="w">5%</span></div><div class="wbar"><i style="width:5%"></i></div>
-        <div class="grp"><h4>Products</h4><p>Emergency medical · Trip cancellation · Trip interruption · Baggage · Single vs multi-trip · Top-up · Visitors to Canada</p></div>
-        <div class="grp"><h4>Watch-outs</h4><p>Pre-existing conditions &amp; stability period · Medical questionnaire · Call assistance first · Advisories · OHIP 212 days</p></div>
-      </div>
-    </div>
+    <p class="cap"><b>Every item is a button.</b> Tap it for the plain-English meaning, its lesson, and a quick test on just that item.</p>
+    <div class="branches" id="topicsMap"></div>
 
     <h2 class="mh">Auto insurance</h2>
 
@@ -1397,28 +1434,39 @@ const unseen=q=>!stats[q.id];
 
 /* tabs */
 const views=["plan","course","map","cards","practice","listen","progress","sources"];
+let lastView=null;
 function route(){const h=location.hash.replace("#","");const v=views.includes(h)?h:"plan";
+  if(lastView&&lastView!==v)window.scrollTo(0,0);lastView=v;document.body.dataset.tab=v;
   views.forEach(n=>{$("#v-"+n).hidden=n!==v});
   document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v==="progress"&&typeof renderProgress==="function")renderProgress();
-  if(v==="plan"&&typeof renderReadiness==="function"){renderReadiness();renderRoad()}
+  if(v==="plan"&&typeof renderReadiness==="function"){renderReadiness();renderRoad();renderToday()}
   if(v==="listen"&&typeof renderTracks==="function")renderTracks();
   if(v==="practice"&&typeof buildFilters==="function"&&Q[0].id)buildFilters();
 }
 addEventListener("hashchange",route);
 
 /* practice */
-let topic="all",deck=[],i=0,right=0,answered=false;
+let topic="smart",deck=[],i=0,right=0,answered=false;
 const best=store.get("ribo-best",{});
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
-function buildFilters(){const f=$("#filters");f.innerHTML="";
+let roundSize=+store.get("ribo-round",20);
+function buildFilters(){const f=$("#filters");
   const nReview=Q.filter(needsReview).length,nUnseen=Q.filter(unseen).length;
-  [["all","All topics ("+Q.length+")"],...Object.entries(DOMAINS).map(([k,v])=>[k,v+" ("+Q.filter(q=>q.d===k).length+")"]),
-   ["review","My mistakes ("+nReview+")"],["unseen","Not seen yet ("+nUnseen+")"]].forEach(([k,label])=>{
-    const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;b.setAttribute("aria-pressed",k===topic);
-    b.onclick=()=>{topic=k;buildFilters();start()};f.appendChild(b)});}
-function pool(){if(topic==="all")return Q;if(topic==="review")return Q.filter(needsReview);if(topic==="unseen")return Q.filter(unseen);return Q.filter(q=>q.d===topic)}
-function start(){deck=shuffle(pool());i=0;right=0;
+  const opts=[["smart","Smart mix (weak topics first)"],["all","All topics ("+Q.length+")"],...Object.entries(DOMAINS).map(([k,v])=>[k,v+" ("+Q.filter(q=>q.d===k).length+")"]),
+   ["review","My mistakes ("+nReview+")"],["unseen","Not seen yet ("+nUnseen+")"]];
+  f.className="practicebar";
+  f.innerHTML=`<label class="sr" for="topicSel">Topic</label><select id="topicSel">${opts.map(([k,l])=>`<option value="${k}"${k===topic?" selected":""}>${l}</option>`).join("")}</select>
+    <label class="sr" for="roundSel">Questions per round</label><select id="roundSel">${[10,20,50,0].map(n=>`<option value="${n}"${n===roundSize?" selected":""}>${n?n+" Q":"All"}</option>`).join("")}</select>`;
+  $("#topicSel").onchange=e=>{topic=e.target.value;start()};
+  $("#roundSel").onchange=e=>{roundSize=+e.target.value;store.set("ribo-round",roundSize);start()};}
+function domainAcc(){const r={};Object.keys(DOMAINS).forEach(d=>r[d]={a:0,c:0});Q.forEach(q=>{const s=stats[q.id];if(s){r[q.d].a+=s.s;r[q.d].c+=s.c}});return r}
+function smartPool(){const acc=domainAcc(),W={gen:25,auto:25,hab:25,com:20,trv:5};
+  return Q.map(q=>{const s=stats[q.id],a=acc[q.d],weak=a.a?1-a.c/a.a:.5;
+    const score=(needsReview(q)?6:0)+(!s?2.5:0)+weak*4+W[q.d]/12+Math.random()*2.5-(s&&s.k>=2?3:0);return[score,q]})
+    .sort((x,y)=>y[0]-x[0]).map(x=>x[1])}
+function pool(){if(topic==="smart")return smartPool();if(topic==="all")return shuffle(Q);if(topic==="review")return shuffle(Q.filter(needsReview));if(topic==="unseen")return shuffle(Q.filter(unseen));return shuffle(Q.filter(q=>q.d===topic))}
+function start(){deck=pool();if(roundSize)deck=deck.slice(0,roundSize);if(topic==="smart")deck=shuffle(deck);i=0;right=0;
   if(!deck.length){$("#quiz").innerHTML=`<div class="qcard"><div class="qtext">${topic==="review"?"No mistakes to review right now.":"You've seen every question."}</div><p>${topic==="review"?"A question leaves this list once you answer it right twice in a row. Practise a topic to find new ones.":"Pick a topic or review your mistakes instead."}</p></div>`;$("#counter").textContent="";$("#progress").style.width="0";return}
   render()}
 function render(){
@@ -1427,7 +1475,7 @@ function render(){
     $("#again").onclick=start;$("#counter").textContent="";return}
   if(i>=deck.length){const pct=Math.round(right/deck.length*100);
     if(!best[topic]||pct>best[topic]){best[topic]=pct;store.set("ribo-best",best)}
-    box.innerHTML=`<div class="qcard"><div class="eyebrow">Set complete</div><div class="qtext">${right} of ${deck.length} correct: <span class="${pct>=75?"pass":"fail"}">${pct}%</span></div><p>${pct>=85?"Exam-ready on this topic. Keep it fresh with a mixed set.":pct>=75?"A pass, but too close. Aim for 85% in practice before exam day.":"Below the 75% pass mark. Re-read the matching lesson and the source document, then try again."}</p><div><button class="btn" type="button" id="again">Try again</button></div></div>`;
+    box.innerHTML=`<div class="qcard"><div class="eyebrow">Set complete</div><div class="qtext">${right} of ${deck.length} correct: <span class="${pct>=75?"pass":"fail"}">${pct}%</span></div><p>${pct>=85?"Exam-ready on this topic. Keep it fresh with a mixed set.":pct>=75?"A pass, but too close. Aim for 85% in practice before exam day.":"Below the 75% pass mark. Re-read the matching lesson and the source document, then try again."}</p><div class="rowbtns"><button class="btn" type="button" id="again">Next round</button><a class="btn ghost" href="#plan">Back to Today</a></div></div>`;
     $("#again").onclick=start;$("#counter").textContent="";drawScores();buildFilters();return}
   const q=deck[i];answered=false;
   $("#counter").textContent=`Question ${i+1} of ${deck.length} · ${right} correct`;
@@ -1827,6 +1875,58 @@ document.querySelectorAll("#v-plan .week").forEach((w,wi)=>{const lis=w.querySel
     const cb=li.querySelector("input");cb.checked=!!planTicks[key];li.classList.toggle("ticked",cb.checked);
     cb.onchange=()=>{planTicks[key]=cb.checked;store.set("ribo-plan",planTicks);li.classList.toggle("ticked",cb.checked);upd()}});upd()});
 
+
+/* ---------- Today: one next step + daily goals ---------- */
+function renderToday(){const box=$("#today");if(!box)return;
+  let seen=0;Q.forEach(q=>{if(stats[q.id])seen++});const mist=Q.filter(needsReview).length;
+  const lm=log.mocks.length?log.mocks[log.mocks.length-1]:null,daysSinceMock=lm?(Date.now()-lm.t)/864e5:999;
+  const d=log.days[today()]||{a:0,c:0,m:0},cardsToday=(d.k||0);
+  const ed=$("#examDate").value,left=ed?Math.ceil((new Date(ed+"T09:00")-new Date())/864e5):null;
+  let next;
+  if(!seen)next=["Start with Lesson 1, then a 20-question round","About 15 minutes. The Smart mix picks questions for you.","course","Open Lesson 1"];
+  else if(mist>=10)next=[`Review your ${mist} mistakes`,"They leave the list once you get each right twice in a row.","review","Review mistakes"];
+  else if(seen>=120&&daysSinceMock>4)next=["Take a timed mock exam","115 questions in exam proportions. It shows you where you stand.","mock","Start a mock exam"];
+  else next=["Do a 20-question Smart round","Mixes your mistakes, unseen questions and your weakest topic.","smart","Start Smart round"];
+  const g=(v,goal)=>`<div class="gb"><i style="width:${Math.min(100,v/goal*100)}%"></i></div>`;
+  box.innerHTML=`<h2>Today${left!=null&&left>=0?` · <span class="cap">${left} day${left===1?"":"s"} to your exam</span>`:""}</h2>
+   <div class="next"><b>${next[0]}</b>${next[1]}</div>
+   <div class="rowbtns"><button class="btn" type="button" id="goNext">${next[3]}</button><button class="btn ghost" type="button" id="goCards">Flashcards</button></div>
+   <div class="goals"><div class="goal"><b>${d.a}/30</b>questions${g(d.a,30)}</div><div class="goal"><b>${cardsToday}/15</b>flashcards${g(cardsToday,15)}</div><div class="goal"><b>${Math.round((d.m||0)/60)}/20</b>min listened${g((d.m||0)/60,20)}</div></div>`;
+  $("#goNext").onclick=()=>{const k=next[2];
+    if(k==="course"){location.hash="#course";setTimeout(()=>{const l=document.querySelectorAll("details.lesson")[1];if(l){l.open=true;l.scrollIntoView({block:"start"})}},80);return}
+    if(k==="mock"){location.hash="#practice";setMode("mock");return}
+    topic=k;setMode("practice");location.hash="#practice";buildFilters();start()};
+  $("#goCards").onclick=()=>{location.hash="#cards"}}
+// count flashcards in the daily log
+const _grade=grade;grade=function(ok){const d=dayEntry();d.k=(d.k||0)+1;store.set("ribo-log",log);_grade(ok)};
+$("#fGot").onclick=()=>grade(true);$("#fAgain").onclick=()=>grade(false);
+// intro and exam facts live on the Today tab, below the Today box
+(()=>{const slot=$("#introSlot");const lede=document.querySelector(".wrap > .lede"),facts=document.querySelector(".wrap > .facts");if(slot&&lede&&facts){slot.appendChild(lede);slot.appendChild(facts)}})();
+// sticky menu height, for the mock exam timer
+function setNavH(){document.documentElement.style.setProperty("--navh",document.querySelector("nav.tabs").offsetHeight+"px")}
+addEventListener("resize",setNavH);setNavH();
+
+/* ---------- search ---------- */
+const SEARCH=[];
+Object.values(DECKS).forEach(d=>d.c.forEach(c=>SEARCH.push({k:"Flashcard",t:c[0],a:c[1],go:null})));
+Object.entries(NODES).forEach(([id,n])=>SEARCH.push({k:"Big picture",t:n[1],a:n[3],go:()=>{location.hash="#map";setTimeout(()=>{bigSelect(id);$("#big").scrollIntoView({block:"start"})},80)}}));
+document.querySelectorAll("#v-course h3, #v-course h4.figt, #v-map h3").forEach(h=>{const lesson=h.closest("details");SEARCH.push({k:lesson?"Lesson":"Map",t:h.textContent.trim(),a:lesson?lesson.querySelector("summary h3").textContent:"Picture",go:()=>{location.hash=lesson?"#course":"#map";setTimeout(()=>{if(lesson)lesson.open=true;h.scrollIntoView({block:"start"});window.scrollBy(0,-(document.querySelector("nav.tabs").offsetHeight+8))},80)}})});
+Q.forEach(q=>SEARCH.push({k:"Question · "+DOMAINS[q.d],t:q.q,a:"Answer: "+q.o[q.a],go:()=>{topic="all";setMode("practice");location.hash="#practice";setTimeout(()=>{deck=[q];i=0;right=0;render()},60)}}));
+function norm(x){return x.toLowerCase().replace(/[^a-z0-9$%&]+/g," ").trim()}
+function doSearch(){const v=norm($("#q").value),box=$("#qres");if(v.length<2){box.hidden=true;return}
+  const words=v.split(" ");const hits=[];
+  SEARCH.forEach(it=>{const t=norm(it.t),a=norm(it.a);if(!words.every(w=>t.includes(w)||a.includes(w)))return;
+    let sc=(t===v?20:0)+(t.startsWith(v)?8:0)+(t.includes(v)?5:0)+(it.k==="Flashcard"?3:0)+(it.k==="Big picture"?2:0)-t.length/200;hits.push([sc,it])});
+  hits.sort((x,y)=>y[0]-x[0]);const top=hits.slice(0,12).map(h=>h[1]);
+  box.innerHTML=top.length?"":'<p class="cap" style="padding:8px">Nothing found. Try a shorter word.</p>';
+  top.forEach(it=>{const b=document.createElement("button");b.type="button";b.innerHTML='<span class="kind"></span><span class="tt"></span><span class="ans"></span>';
+    b.querySelector(".kind").textContent=it.k;b.querySelector(".tt").textContent=it.t.length>110?it.t.slice(0,110)+"…":it.t;b.querySelector(".ans").textContent=it.a.length>140?it.a.slice(0,140)+"…":it.a;
+    b.onclick=()=>{if(it.go){box.hidden=true;$("#q").value="";it.go()}};box.appendChild(b)});
+  box.hidden=false}
+$("#q").addEventListener("input",doSearch);
+$("#q").addEventListener("keydown",e=>{if(e.key==="Escape"){$("#q").value="";$("#qres").hidden=true}});
+document.addEventListener("click",e=>{if(!e.target.closest(".searchbar"))$("#qres").hidden=true});
+
 /* lesson "Practise this topic" buttons */
 document.querySelectorAll("[data-practice]").forEach(b=>b.onclick=()=>{topic=b.dataset.practice;setMode("practice");location.hash="#practice";buildFilters();start();window.scrollTo(0,0)});
 
@@ -1834,11 +1934,13 @@ document.querySelectorAll("[data-practice]").forEach(b=>b.onclick=()=>{topic=b.d
 function showCountdown(){const v=$("#examDate").value,out=$("#examLeft");if(!v){out.textContent="Set your date to see a countdown.";return}
   const d=Math.ceil((new Date(v+"T09:00")-new Date())/86400000);
   out.innerHTML=d>0?`<b>${d}</b> day${d===1?"":"s"} to go`:d===0?"<b>Today.</b> Good luck!":"Exam date has passed.";}
-$("#examDate").value=store.get("ribo-examdate","");$("#examDate").onchange=()=>{store.set("ribo-examdate",$("#examDate").value);showCountdown();renderRoad()};showCountdown();renderReadiness();renderRoad();
+$("#examDate").value=store.get("ribo-examdate","");$("#examDate").onchange=()=>{store.set("ribo-examdate",$("#examDate").value);showCountdown();renderRoad();renderToday()};showCountdown();renderReadiness();renderRoad();renderToday();
 
 buildFilters();start();drawScores();route();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<script src="topics.js?v=1"></script>
+<script src="extras.js?v=1"></script>
 </body>
 </html>
 
