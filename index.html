@@ -1412,7 +1412,7 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
 </div>
 
 <script src="questions.js?v=5"></script>
-<script src="tracks.js?v=4"></script>
+<script src="tracks.js?v=5"></script>
 <script>
 const DOMAINS={gen:"General",auto:"Auto",hab:"Habitational",com:"Commercial",trv:"Travel"};
 
@@ -1652,13 +1652,13 @@ let nextBuf={k:null,url:null,loading:false},curBlobUrl=null;
 function autoNextOn(){return $("#autonext").getAttribute("aria-pressed")==="true"}
 function preloadNext(){const k=curTrack+1;if(!autoNextOn()||k>=TRACKS.length||nextBuf.k===k||nextBuf.loading)return;
   nextBuf.loading=true;
-  fetch("audio/"+TRACKS[k].f).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()})
+  fetch("audio/"+TRACKS[k].f+(TRACKS[k].v?"?v="+TRACKS[k].v:"")).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()})
     .then(b=>{if(nextBuf.url)URL.revokeObjectURL(nextBuf.url);nextBuf={k,url:URL.createObjectURL(b),loading:false}})
     .catch(()=>{nextBuf.loading=false})}
 function play(k){const t=TRACKS[k];curTrack=k;$("#player").hidden=false;$("#nowTitle").textContent=t.n;
   const old=curBlobUrl;curBlobUrl=null;
   if(nextBuf.k===k&&nextBuf.url){curBlobUrl=nextBuf.url;nextBuf={k:null,url:null,loading:false};audio.src=curBlobUrl}
-  else audio.src="audio/"+t.f;
+  else audio.src="audio/"+t.f+(t.v?"?v="+t.v:"");
   if(old)setTimeout(()=>URL.revokeObjectURL(old),5000);
   audio.playbackRate=+$("#speed").value;
   const st=listen[t.f];audio.onloadedmetadata=()=>{if(st&&st.p&&!st.d&&st.p<t.s-5)audio.currentTime=st.p;audio.playbackRate=+$("#speed").value};

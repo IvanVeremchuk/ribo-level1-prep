@@ -4,7 +4,8 @@ const TRACKS=[
 "f": "00-start-here.mp3",
 "n": "Start here: the exam and how to book",
 "g": "Start",
-"s": 290
+"s": 300,
+"v": 2
 },
 {
 "f": "01-lesson-1-how-insurance-works.mp3",
@@ -52,7 +53,8 @@ const TRACKS=[
 "f": "08-lesson-8-exam-technique-and-plan.mp3",
 "n": "Lesson 8: Exam technique and study plan",
 "g": "Lessons",
-"s": 285
+"s": 284,
+"v": 2
 },
 {
 "f": "23-document-auto-policy.mp3",
